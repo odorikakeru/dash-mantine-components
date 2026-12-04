@@ -15,10 +15,14 @@ import {
     getLoadingState,
 } from '../../../utils/dash3';
 
-interface Props extends BoxProps, StylesApiProps, DashBaseProps, PersistenceProps {
+interface Props
+    extends BoxProps,
+        StylesApiProps,
+        DashBaseProps,
+        PersistenceProps {
     /**
      * SplitterPane components must be direct children of Splitter. Put containers,
-     * content, or nested splitters inside a pane. SplitterPane defines the pane's size 
+     * content, or nested splitters inside a pane. SplitterPane defines the pane's size
      *  and behavior within Splitter.
      */
     children?: React.ReactNode;
@@ -96,7 +100,7 @@ const Splitter = ({
         }
 
         splitter.collapsed.forEach((isCollapsed, index) => {
-            const shouldCollapse = collapsed.includes(index);
+            const shouldCollapse = collapsed.indexOf(index) !== -1;
             if (shouldCollapse !== isCollapsed) {
                 if (shouldCollapse) {
                     splitter.collapse(index);
@@ -123,6 +127,7 @@ const Splitter = ({
             }}
             onResizeEnd={(_, nextSizes) => {
                 isDragging.current = false;
+                setLocalSizes(nextSizes);
                 reportSizes(nextSizes);
             }}
             {...others}
@@ -137,7 +142,10 @@ const Splitter = ({
                 } = childProps;
 
                 return (
-                    <MantineSplitter.Pane key={paneProps.id ?? index} {...paneProps}>
+                    <MantineSplitter.Pane
+                        key={paneProps.id ?? index}
+                        {...paneProps}
+                    >
                         {child}
                     </MantineSplitter.Pane>
                 );

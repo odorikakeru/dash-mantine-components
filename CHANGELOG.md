@@ -11,6 +11,7 @@
 - Added `TreeSelect` component. [PR 775](https://github.com/snehilvj/dash-mantine-components/pull/775) by @odorikakeru
 - Added `FloatingWindow` and `FloatingWindowResizeHandle` components [PR 776](https://github.com/snehilvj/dash-mantine-components/pull/776) by @odorikakeru
 - Added `DataList` component. [PR 777](https://github.com/snehilvj/dash-mantine-components/pull/777) by @odorikakeru
+- Added `Scroller` component. [PR 774](https://github.com/snehilvj/dash-mantine-components/pull/774) by @budescode
 - Added `MaskInput` component. [PR 763](https://github.com/snehilvj/dash-mantine-components/pull/763) by @budescode
 
 ### Added
