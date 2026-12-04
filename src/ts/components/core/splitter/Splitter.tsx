@@ -100,7 +100,7 @@ const Splitter = ({
         }
 
         splitter.collapsed.forEach((isCollapsed, index) => {
-            const shouldCollapse = collapsed.includes(index);
+            const shouldCollapse = collapsed.indexOf(index) !== -1;
             if (shouldCollapse !== isCollapsed) {
                 if (shouldCollapse) {
                     splitter.collapse(index);
